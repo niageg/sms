@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Card Generator | BetterResults</title>
+
+    <link rel="stylesheet" href="report-card.css">
+</head>
+
+<body>
+
+<!-- =================================
+     APPLICATION HEADER
+================================== -->
+
+<header class="app-header">
+
+    <a href="teacher-dashboard.html" class="brand">
+
+        <div class="brand-logo">B</div>
+
+        <div class="brand-details">
+            <strong>BetterResults</strong>
+            <small>Simple Result Processing</small>
+        </div>
+
+    </a>
+
+    <div class="header-right">
+        <span class="header-label">REPORT MANAGEMENT</span>
+        <a href="teacher-dashboard.html" class="back-dashboard">
+            ← Dashboard
+        </a>
+    </div>
+
+</header>
+
+
+<main class="app-container">
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="page-heading">
+
+        <div>
+            <span class="eyebrow">ACADEMIC MANAGEMENT</span>
+
+            <h1>Report Card Generator</h1>
+
+            <p>
+                Generate professional student report cards and academic
+                transcripts using your processed academic records.
+            </p>
+        </div>
+
+        <div class="heading-icon">📄</div>
+
+    </section>
+
+
+    <!-- ACADEMIC INFORMATION -->
+
+    <section class="academic-context">
+
+        <div class="context-item">
+            <span>Academic Session</span>
+            <strong id="session">Not set</strong>
+        </div>
+
+        <div class="context-item">
+            <span>Term / Semester</span>
+            <strong id="term">Not set</strong>
+        </div>
+
+        <div class="context-item">
+            <span>Class / Level</span>
+            <strong id="className">Not set</strong>
+        </div>
+
+        <div class="context-item">
+            <span>Report Status</span>
+            <strong class="status-ready">Ready to generate</strong>
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         TEMPLATE SELECTION
+    ================================== -->
+
+    <section id="templateScreen" class="screen">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">STEP 01</span>
+                <h2>Choose Your Report Card Format</h2>
+
+                <p>
+                    Select the academic report format that matches
+                    your institution.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="template-grid">
+
+            <!-- STANDARD TEMPLATE -->
+
+            <button
+                type="button"
+                class="template-card select-template"
+                data-template="standard"
+            >
+
+                <div class="template-preview standard-preview">
+
+                    <div class="mini-school-name">
+                        YOUR SCHOOL NAME
+                    </div>
+
+                    <div class="mini-title">
+                        STUDENT REPORT CARD
+                    </div>
+
+                    <div class="mini-student-info">
+                        <span>Student Name</span>
+                        <span>Admission No.</span>
+                    </div>
+
+                    <div class="mini-table">
+
+                        <div>SUBJECT</div>
+                        <div>CA</div>
+                        <div>EXAM</div>
+                        <div>TOTAL</div>
+                        <div>GRADE</div>
+
+                        <div>English</div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+
+                        <div>Mathematics</div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+
+                        <div>Physics</div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+
+                    </div>
+
+                    <div class="mini-summary">
+                        PERFORMANCE SUMMARY
+                    </div>
+
+                    <div class="mini-signatures">
+                        TEACHER &nbsp;&nbsp; PRINCIPAL
+                    </div>
+
+                </div>
+
+
+                <div class="template-information">
+
+                    <div class="template-title-row">
+                        <h3>Standard School Report</h3>
+                        <span class="recommended">Popular</span>
+                    </div>
+
+                    <p>
+                        Designed for primary and secondary schools.
+                        Includes subject scores, grades, positions,
+                        comments and performance summaries.
+                    </p>
+
+                    <span class="template-action">
+                        Select Standard Report →
+                    </span>
+
+                </div>
+
+            </button>
+
+
+            <!-- CGPA TEMPLATE -->
+
+            <button
+                type="button"
+                class="template-card select-template"
+                data-template="cgpa"
+            >
+
+                <div class="template-preview cgpa-preview">
+
+                    <div class="mini-school-name">
+                        YOUR INSTITUTION NAME
+                    </div>
+
+                    <div class="mini-title">
+                        ACADEMIC TRANSCRIPT
+                    </div>
+
+                    <div class="mini-student-info">
+                        <span>Student Name</span>
+                        <span>Registration No.</span>
+                    </div>
+
+                    <div class="mini-table">
+
+                        <div>COURSE</div>
+                        <div>UNIT</div>
+                        <div>SCORE</div>
+                        <div>GRADE</div>
+                        <div>GP</div>
+
+                        <div>PHY 101</div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+
+                        <div>MTH 101</div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+
+                        <div>CHM 101</div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+
+                    </div>
+
+                    <div class="mini-summary">
+                        GPA SUMMARY
+                    </div>
+
+                    <div class="mini-signatures">
+                        ADVISER &nbsp;&nbsp; REGISTRAR
+                    </div>
+
+                </div>
+
+
+                <div class="template-information">
+
+                    <div class="template-title-row">
+                        <h3>CGPA Academic Transcript</h3>
+                        <span class="institution-badge">Higher Institutions</span>
+                    </div>
+
+                    <p>
+                        Designed for universities, polytechnics and
+                        colleges. Includes credit units, grade points,
+                        quality points, GPA and CGPA.
+                    </p>
+
+                    <span class="template-action">
+                        Select CGPA Transcript →
+                    </span>
+
+                </div>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         STUDENT SELECTION
+    ================================== -->
+
+    <section id="studentScreen" class="screen" hidden>
+
+        <button type="button" class="text-back" id="backToTemplates">
+            ← Change Report Format
+        </button>
+
+        <div class="section-heading">
+
+            <span class="eyebrow">STEP 02</span>
+
+            <h2>Select Student</h2>
+
+            <p>
+                Search for the student whose academic report
+                you want to generate.
+            </p>
+
+        </div>
+
+
+        <div class="student-selection-card">
+
+            <label for="studentSearch">Search Student</label>
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="studentSearch"
+                    placeholder="Enter student name or admission number..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div
+                id="studentSuggestions"
+                class="suggestions"
+                hidden
+            ></div>
+
+
+            <div id="selectedStudent" class="selected-student" hidden>
+
+                <div class="student-avatar" id="studentAvatar">
+                    S
+                </div>
+
+                <div class="selected-student-details">
+
+                    <strong id="selectedStudentName">
+                        Student Name
+                    </strong>
+
+                    <span id="selectedStudentAdmission">
+                        Admission Number
+                    </span>
+
+                    <span id="selectedStudentClass">
+                        Class
+                    </span>
+
+                </div>
+
+                <span class="selected-badge">Selected</span>
+
+            </div>
+
+
+            <div id="studentSelectionMessage" class="message-box">
+                Select a student to continue.
+            </div>
+
+
+            <button
+                type="button"
+                id="generatePreview"
+                class="primary-button"
+                disabled
+            >
+                Generate Report Preview →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         REPORT PREVIEW
+    ================================== -->
+
+    <section id="previewScreen" class="screen" hidden>
+
+        <div class="preview-toolbar">
+
+            <div>
+                <span class="eyebrow">STEP 03</span>
+                <h2 id="previewHeading">Report Preview</h2>
+                <p id="previewDescription">
+                    Review the academic report before printing.
+                </p>
+            </div>
+
+            <div class="preview-actions">
+
+                <button type="button" class="secondary-button"
+                    id="selectAnotherStudent">
+                    Select Student
+                </button>
+
+                <button type="button" class="secondary-button"
+                    id="changeTemplate">
+                    Change Format
+                </button>
+
+                <button type="button" class="secondary-button"
+                    id="returnToSelection">
+                    ← Back
+                </button>
+
+                <button type="button" class="primary-button"
+                    id="printReport">
+                    Print Report
+                </button>
+
+                <button type="button" class="download-button"
+                    id="downloadPDF">
+                    Download PDF
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div id="reportValidation" class="report-validation"></div>
+
+
+        <!-- =================================
+             STANDARD SCHOOL REPORT CARD
+        ================================== -->
+
+        <article id="standardReport" class="report-paper standard-report"
+            hidden>
+
+            <div class="report-border">
+
+                <div class="report-inner">
+
+
+                    <!-- SCHOOL HEADER -->
+
+                    <header class="report-school-header">
+
+                        <div class="report-logo-box">
+                            <img
+                                id="standardSchoolLogo"
+                                src=""
+                                alt="School Logo"
+                            >
+                        </div>
+
+
+                        <div class="report-school-information">
+
+                            <h1 id="standardSchoolName">
+                                SCHOOL NAME
+                            </h1>
+
+                            <p id="standardSchoolAddress">
+                                School Address
+                            </p>
+
+                            <p id="standardSchoolContact">
+                                Phone Number | Email Address
+                            </p>
+
+                            <div class="report-document-title">
+                                STUDENT ACADEMIC REPORT
+                            </div>
+
+                            <p class="report-session-heading">
+                                Academic Session:
+                                <strong id="standardReportSession"></strong>
+                            </p>
+
+                        </div>
+
+
+                        <div class="report-photo-box">
+
+                            <img
+                                id="standardStudentPhoto"
+                                src=""
+                                alt="Student Photograph"
+                            >
+
+                            <span>STUDENT PHOTO</span>
+
+                        </div>
+
+                    </header>
+
+
+                    <!-- ACADEMIC SESSION INFORMATION -->
+
+                    <div class="report-academic-strip">
+
+                        <div>
+                            <span>TERM</span>
+                            <strong id="standardTerm"></strong>
+                        </div>
+
+                        <div>
+                            <span>CLASS</span>
+                            <strong id="standardClass"></strong>
+                        </div>
+
+                        <div>
+                            <span>REPORT TYPE</span>
+                            <strong>ACADEMIC RESULT</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- STUDENT INFORMATION -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            STUDENT INFORMATION
+                        </div>
+
+                        <div class="student-information-grid">
+
+                            <div class="information-field">
+                                <span>Student's Name</span>
+                                <strong id="standardStudentName"></strong>
+                            </div>
+
+                            <div class="information-field">
+                                <span>Admission Number</span>
+                                <strong id="standardAdmission"></strong>
+                            </div>
+
+                            <div class="information-field">
+                                <span>Class</span>
+                                <strong id="standardStudentClass"></strong>
+                            </div>
+
+                            <div class="information-field">
+                                <span>Academic Session</span>
+                                <strong id="standardSession"></strong>
+                            </div>
+
+                            <div class="information-field">
+                                <span>Father's Name</span>
+                                <strong id="standardFatherName">—</strong>
+                            </div>
+
+                            <div class="information-field">
+                                <span>Date of Birth</span>
+                                <strong id="standardDateOfBirth">—</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SUBJECT PERFORMANCE -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            SCHOLASTIC PERFORMANCE
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="academic-report-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>SN</th>
+                                        <th>SUBJECT</th>
+                                        <th>CA</th>
+                                        <th>EXAM</th>
+                                        <th>TOTAL</th>
+                                        <th>GRADE</th>
+                                        <th>REMARK</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="standardSubjectRows">
+
+                                    <!-- Populated by JavaScript -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PERFORMANCE SUMMARY -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            PERFORMANCE SUMMARY
+                        </div>
+
+                        <div class="performance-summary-grid">
+
+                            <div class="summary-box">
+                                <span>Aggregate Score</span>
+                                <strong id="standardAggregate">—</strong>
+                            </div>
+
+                            <div class="summary-box">
+                                <span>Average Score</span>
+                                <strong id="standardAverage">—</strong>
+                            </div>
+
+                            <div class="summary-box">
+                                <span>Overall Position</span>
+                                <strong id="standardPosition">—</strong>
+                            </div>
+
+                            <div class="summary-box">
+                                <span>Subjects Offered</span>
+                                <strong id="standardSubjectCount">—</strong>
+                            </div>
+
+                            <div class="summary-box">
+                                <span>Class Average</span>
+                                <strong id="standardClassAverage">—</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ATTENDANCE AND CONDUCT -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            ATTENDANCE & CONDUCT
+                        </div>
+
+                        <div class="attendance-grid">
+
+                            <div>
+                                <span>School Days</span>
+                                <strong id="standardSchoolDays">—</strong>
+                            </div>
+
+                            <div>
+                                <span>Days Present</span>
+                                <strong id="standardDaysPresent">—</strong>
+                            </div>
+
+                            <div>
+                                <span>Days Absent</span>
+                                <strong id="standardDaysAbsent">—</strong>
+                            </div>
+
+                            <div>
+                                <span>Attendance</span>
+                                <strong id="standardAttendance">—</strong>
+                            </div>
+
+                            <div>
+                                <span>Conduct</span>
+                                <strong id="standardConduct">—</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CO-SCHOLASTIC ACTIVITIES -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            CO-SCHOLASTIC ACTIVITIES
+                        </div>
+
+                        <table class="activity-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ACTIVITY</th>
+                                    <th>ASSESSMENT</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Sports</td>
+                                    <td id="activitySports">—</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Physical Education</td>
+                                    <td id="activityPhysical">—</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Social Skills</td>
+                                    <td id="activitySocial">—</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Creativity</td>
+                                    <td id="activityCreativity">—</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </section>
+
+
+                    <!-- COMMENTS -->
+
+                    <section class="report-section comments-section">
+
+                        <div class="report-section-heading">
+                            TEACHER'S COMMENTS
+                        </div>
+
+                        <div class="comment-box" id="classMasterComment">
+                            Class teacher's comment
+                        </div>
+
+
+                        <div class="report-section-heading">
+                            PRINCIPAL'S COMMENTS
+                        </div>
+
+                        <div class="comment-box" id="headmasterComment">
+                            Headmaster's comment
+                        </div>
+
+                    </section>
+
+
+                    <!-- PROMOTION INFORMATION -->
+
+                    <div class="promotion-box">
+
+                        <span>Next Term Resumption Date</span>
+
+                        <strong id="nextResumptionDate">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <!-- SIGNATURES -->
+
+                    <footer class="report-signatures">
+
+                        <div class="signature-item">
+
+                            <img
+                                id="classMasterSignature"
+                                src=""
+                                alt=""
+                            >
+
+                            <div class="signature-line"></div>
+
+                            <strong>CLASS TEACHER</strong>
+
+                        </div>
+
+
+                        <div class="signature-item stamp-item">
+
+                            <img
+                                id="standardSchoolStamp"
+                                src=""
+                                alt=""
+                            >
+
+                            <strong>SCHOOL STAMP</strong>
+
+                        </div>
+
+
+                        <div class="signature-item">
+
+                            <img
+                                id="headmasterSignature"
+                                src=""
+                                alt=""
+                            >
+
+                            <div class="signature-line"></div>
+
+                            <strong>PRINCIPAL / HEADMASTER</strong>
+
+                        </div>
+
+                    </footer>
+
+
+                    <div class="report-footer">
+                        Generated by BetterResults — Simple Result Processing.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================
+             CGPA ACADEMIC TRANSCRIPT
+        ================================== -->
+
+        <article id="cgpaReport" class="report-paper cgpa-report"
+            hidden>
+
+            <div class="report-border">
+
+                <div class="report-inner">
+
+
+                    <!-- INSTITUTION HEADER -->
+
+                    <header class="cgpa-header">
+
+                        <div class="cgpa-logo">
+                            <img
+                                id="cgpaInstitutionLogo"
+                                src=""
+                                alt="Institution Logo"
+                            >
+                        </div>
+
+                        <div class="cgpa-institution-information">
+
+                            <h1 id="cgpaInstitutionName">
+                                INSTITUTION NAME
+                            </h1>
+
+                            <p id="cgpaInstitutionAddress">
+                                Institution Address
+                            </p>
+
+                            <p id="cgpaInstitutionContact">
+                                Contact Information
+                            </p>
+
+                            <h2>ACADEMIC TRANSCRIPT</h2>
+
+                            <p>
+                                OFFICIAL STUDENT ACADEMIC RECORD
+                            </p>
+
+                        </div>
+
+                    </header>
+
+
+                    <!-- ACADEMIC DETAILS -->
+
+                    <section class="cgpa-academic-information">
+
+                        <div>
+                            <span>Academic Session</span>
+                            <strong id="cgpaReportSession"></strong>
+                        </div>
+
+                        <div>
+                            <span>Semester</span>
+                            <strong id="cgpaSemester"></strong>
+                        </div>
+
+                        <div>
+                            <span>Department</span>
+                            <strong id="cgpaDepartment"></strong>
+                        </div>
+
+                        <div>
+                            <span>Programme</span>
+                            <strong id="cgpaProgramme"></strong>
+                        </div>
+
+                        <div>
+                            <span>Level</span>
+                            <strong id="cgpaLevel"></strong>
+                        </div>
+
+                    </section>
+
+
+                    <!-- STUDENT DETAILS -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            STUDENT PARTICULARS
+                        </div>
+
+                        <div class="cgpa-student-grid">
+
+                            <div>
+                                <span>Student Name</span>
+                                <strong id="cgpaStudentName"></strong>
+                            </div>
+
+                            <div>
+                                <span>Registration Number</span>
+                                <strong id="cgpaRegistrationNumber"></strong>
+                            </div>
+
+                            <div>
+                                <span>Department</span>
+                                <strong id="cgpaStudentDepartment"></strong>
+                            </div>
+
+                            <div>
+                                <span>Level</span>
+                                <strong id="cgpaStudentLevel"></strong>
+                            </div>
+
+                            <div>
+                                <span>Academic Session</span>
+                                <strong id="cgpaStudentSession"></strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- COURSE RESULTS -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            COURSE PERFORMANCE RECORD
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="cgpa-course-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>SN</th>
+                                        <th>COURSE CODE</th>
+                                        <th>COURSE TITLE</th>
+                                        <th>CREDIT UNIT</th>
+                                        <th>SCORE</th>
+                                        <th>GRADE</th>
+                                        <th>GRADE POINT</th>
+                                        <th>QUALITY POINT</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="cgpaCourseRows">
+
+                                    <!-- Populated by JavaScript -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- GPA SUMMARY -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            ACADEMIC PERFORMANCE SUMMARY
+                        </div>
+
+                        <div class="cgpa-summary-grid">
+
+                            <div class="cgpa-summary-card">
+                                <span>Total Credit Units</span>
+                                <strong id="totalCreditUnits">—</strong>
+                            </div>
+
+                            <div class="cgpa-summary-card">
+                                <span>Total Quality Points</span>
+                                <strong id="totalQualityPoints">—</strong>
+                            </div>
+
+                            <div class="cgpa-summary-card highlight-gpa">
+                                <span>Semester GPA</span>
+                                <strong id="semesterGPA">—</strong>
+                            </div>
+
+                            <div class="cgpa-summary-card highlight-cgpa">
+                                <span>Cumulative GPA</span>
+                                <strong id="cumulativeGPA">—</strong>
+                            </div>
+
+                        </div>
+
+                        <p id="cgpaAvailabilityMessage"
+                            class="cgpa-availability-message"></p>
+
+                    </section>
+
+
+                    <!-- GRADING SYSTEM -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            INSTITUTION GRADING SYSTEM
+                        </div>
+
+                        <table class="grading-table">
+
+                            <thead>
+                                <tr>
+                                    <th>GRADE</th>
+                                    <th>MARKS RANGE</th>
+                                    <th>GRADE POINT</th>
+                                    <th>REMARK</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="gradingRows">
+
+                                <!-- Populated by JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </section>
+
+
+                    <!-- ACADEMIC STANDING -->
+
+                    <section class="academic-standing-section">
+
+                        <div>
+                            <span>ACADEMIC STANDING</span>
+                            <strong id="academicStanding">—</strong>
+                        </div>
+
+                        <p id="academicStandingRemark">
+                            Academic standing
+                        </p>
+
+                    </section>
+
+
+                    <!-- ADVISER COMMENT -->
+
+                    <section class="report-section">
+
+                        <div class="report-section-heading">
+                            ACADEMIC ADVISER'S COMMENT
+                        </div>
+
+                        <div class="comment-box" id="academicAdviserComment">
+                            Academic adviser comment
+                        </div>
+
+                    </section>
+
+
+                    <!-- TRANSCRIPT SIGNATURES -->
+
+                    <footer class="cgpa-signatures">
+
+                        <div class="signature-item">
+
+                            <img
+                                id="cgpaAdviserSignature"
+                                src=""
+                                alt=""
+                            >
+
+                            <div class="signature-line"></div>
+
+                            <strong>ACADEMIC ADVISER</strong>
+
+                        </div>
+
+
+                        <div class="signature-item stamp-item">
+
+                            <img
+                                id="cgpaInstitutionStamp"
+                                src=""
+                                alt=""
+                            >
+
+                            <strong>INSTITUTION STAMP</strong>
+
+                        </div>
+
+
+                        <div class="signature-item">
+
+                            <img
+                                id="registrarSignature"
+                                src=""
+                                alt=""
+                            >
+
+                            <div class="signature-line"></div>
+
+                            <strong>REGISTRAR</strong>
+
+                        </div>
+
+                    </footer>
+
+
+                    <div class="report-footer">
+                        Official Academic Transcript | BetterResults
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+
+    <!-- =================================
+         EMPTY STATE
+    ================================== -->
+
+    <section id="emptyState" class="empty-state" hidden>
+
+        <div class="empty-icon">📄</div>
+
+        <h2>No Report Available</h2>
+
+        <p>
+            Select a student and ensure their academic results
+            have been processed before generating a report.
+        </p>
+
+        <button type="button" class="primary-button"
+            id="returnToSelection">
+            Return to Student Selection
+        </button>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =================================
+     GRADING CONFIGURATION MODAL
+================================== -->
+
+<div class="modal-overlay" id="gradingModal" hidden>
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">CGPA CONFIGURATION</span>
+                <h2>Configure Grading System</h2>
+            </div>
+
+            <button type="button" id="closeGradingModal"
+                class="modal-close">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <p>
+                Configure the grade boundaries and grade points
+                according to your institution's academic regulations.
+            </p>
+
+            <label for="gradingScale">
+                Grading Scale
+            </label>
+
+            <select id="gradingScale">
+
+                <option value="5">5-Point Grading System</option>
+
+                <option value="4">4-Point Grading System</option>
+
+                <option value="custom">Custom Grading System</option>
+
+            </select>
+
+
+            <div class="grading-editor-wrapper">
+
+                <table class="grading-editor-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Grade</th>
+                            <th>Minimum</th>
+                            <th>Maximum</th>
+                            <th>Grade Point</th>
+                            <th>Remark</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="gradingEditorRows">
+
+                        <!-- Populated by JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <button type="button" id="addGradeRow"
+                class="secondary-button">
+                + Add Grade
+            </button>
+
+
+            <div id="gradingMessage" class="message-box"></div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button type="button" id="configureGrading"
+                class="secondary-button">
+                Grading Settings
+            </button>
+
+            <button type="button" id="saveGrading"
+                class="primary-button">
+                Save Grading System
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="report-card.js"></script>
+
+</body>
+</html>

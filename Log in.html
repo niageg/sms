@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BetterSchool Login</title>
+
+    <link rel="stylesheet" href="log.css.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- BRAND SECTION -->
+        <section class="intro">
+
+            <div class="brand">
+
+                <img src="better_logo_1.png" alt="BetterSchool Logo">
+
+                <h1>BetterSchool</h1>
+
+                <p>All-in-one school management system.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN SECTION -->
+        <section class="login-section">
+
+            <form class="login-card" id="loginForm">
+
+                <!-- EMAIL OR PHONE -->
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Email address or phone number"
+                    autocomplete="username"
+                    aria-label="Email address or phone number"
+                >
+
+                <!-- PASSWORD AND SHOW/HIDE -->
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        aria-label="Password"
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+                <!-- ERROR / SUCCESS MESSAGE -->
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <!-- LOGIN BUTTON -->
+                <button type="submit" class="login-btn">
+                    Log In
+                </button>
+
+                <!-- FORGOT PASSWORD -->
+                <a href="#" class="forgot">
+                    Forgotten password?
+                </a>
+
+                <hr>
+
+                <!-- CREATE ACCOUNT -->
+                <button type="button" class="create-btn">
+                    Create new account
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <hr>
+
+        <p>Privacy · Terms · About · Help · Contact</p>
+
+        <small>© BetterSchool 2026</small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="log.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automatic Result Processing | BetterResults</title>
+
+    <link rel="stylesheet" href="process-result.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="teacher-dashboard.html" class="brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <strong>BetterResults</strong>
+            <small>Simple Result Processing</small>
+        </div>
+    </a>
+
+    <a href="teacher-dashboard.html" class="back-link">
+        ← Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="page-heading">
+        <span class="eyebrow">RESULT MANAGEMENT</span>
+        <h1>Automatic Result Processing</h1>
+        <p>
+            Check marks, calculate results and prepare student rankings automatically.
+        </p>
+    </section>
+
+
+    <!-- ACADEMIC INFORMATION -->
+
+    <section class="academic-card">
+
+        <div>
+            <small>Academic Session</small>
+            <strong id="session">Not set</strong>
+        </div>
+
+        <div>
+            <small>Term</small>
+            <strong id="term">Not set</strong>
+        </div>
+
+        <div>
+            <small>Class</small>
+            <strong id="className">Not set</strong>
+        </div>
+
+    </section>
+
+
+    <!-- PROCESSING STATUS -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Result Completion Check</h2>
+                <p>Check whether all required marks have been entered.</p>
+            </div>
+
+            <span id="statusBadge" class="badge badge-warning">
+                Not Processed
+            </span>
+        </div>
+
+
+        <div class="completion-grid">
+
+            <div class="completion-card">
+                <small>Students with complete marks</small>
+                <strong id="studentCompletion">0/0</strong>
+                <div class="mini-track">
+                    <div id="studentProgress"></div>
+                </div>
+            </div>
+
+            <div class="completion-card">
+                <small>Subjects completed</small>
+                <strong id="subjectCompletion">0/0</strong>
+                <div class="mini-track">
+                    <div id="subjectProgress"></div>
+                </div>
+            </div>
+
+            <div class="completion-card">
+                <small>Missing marks</small>
+                <strong id="missingCount">0</strong>
+                <span class="small-note">Individual assessment scores</span>
+            </div>
+
+        </div>
+
+
+        <div id="completionMessage" class="notice notice-info">
+            Checking marks...
+        </div>
+
+
+        <!-- MISSING MARKS -->
+
+        <div id="missingSection" hidden>
+
+            <h3>Missing Marks Report</h3>
+
+            <p class="muted">
+                The following students have incomplete or invalid marks.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Missing Assessment</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="missingTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROCESSING ACTION -->
+
+    <section class="process-card">
+
+        <div>
+            <span class="process-icon">⚙️</span>
+            <h2>Automatic Result Processing</h2>
+
+            <p>
+                BetterResults will calculate assessment totals, subject grades,
+                student aggregates, averages and class positions.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="processButton"
+            class="button-primary process-button"
+        >
+            PROCESS RESULTS
+        </button>
+
+        <p id="processMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- AUTHORISED EXCEPTION -->
+
+    <section class="panel exception-panel">
+
+        <h2>Authorised Processing Exception</h2>
+
+        <p>
+            In exceptional circumstances, an authorised administrator
+            may approve processing with missing marks. The exception
+            must include a reason and be recorded in the audit log.
+        </p>
+
+        <button
+            type="button"
+            id="exceptionButton"
+            class="button-secondary"
+        >
+            Record Authorised Exception
+        </button>
+
+        <div id="exceptionForm" hidden>
+
+            <div class="form-group">
+
+                <label for="exceptionReason">
+                    Reason for exception
+                </label>
+
+                <textarea
+                    id="exceptionReason"
+                    rows="3"
+                    placeholder="Explain why processing must continue despite missing marks..."
+                ></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="authorisedBy">
+                    Authorised by
+                </label>
+
+                <input
+                    type="text"
+                    id="authorisedBy"
+                    placeholder="Enter authorised person's name"
+                >
+
+            </div>
+
+            <div class="exception-actions">
+
+                <button
+                    type="button"
+                    id="cancelException"
+                    class="button-light"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmException"
+                    class="button-primary"
+                >
+                    Confirm Exception
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT REVIEW -->
+
+    <section id="reviewSection" hidden>
+
+        <div class="review-heading">
+
+            <div>
+                <span class="eyebrow">CALCULATED RESULTS</span>
+                <h2>Result Review</h2>
+                <p>Review the calculated results before final approval.</p>
+            </div>
+
+            <span id="reviewBadge" class="badge badge-success">
+                Processed
+            </span>
+
+        </div>
+
+
+        <!-- CLASS STATISTICS -->
+
+        <div class="statistics-grid">
+
+            <div class="stat-card">
+                <small>Class Average</small>
+                <strong id="classAverage">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <small>Highest Aggregate</small>
+                <strong id="highestAggregate">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <small>Lowest Aggregate</small>
+                <strong id="lowestAggregate">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <small>Students Processed</small>
+                <strong id="processedStudents">—</strong>
+            </div>
+
+        </div>
+
+
+        <!-- REVIEW TABS -->
+
+        <div class="review-tabs">
+
+            <button class="tab-button active" data-tab="studentResults">
+                Student Results
+            </button>
+
+            <button class="tab-button" data-tab="subjectResults">
+                Subject Statistics
+            </button>
+
+        </div>
+
+
+        <!-- STUDENT RESULTS -->
+
+        <div id="studentResults" class="tab-content">
+
+            <div class="table-heading">
+                <h3>Student Performance</h3>
+                <p>Overall aggregate and class position.</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Admission No.</th>
+                            <th>Student Name</th>
+                            <th>Aggregate</th>
+                            <th>Average</th>
+                            <th>Subjects Completed</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentResultsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT RESULTS -->
+
+        <div id="subjectResults" class="tab-content" hidden>
+
+            <div class="table-heading">
+                <h3>Subject Statistics</h3>
+                <p>Subject averages, highest and lowest scores.</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Class Average</th>
+                            <th>Highest Score</th>
+                            <th>Lowest Score</th>
+                            <th>Students</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="subjectResultsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="review-actions">
+
+            <button
+                type="button"
+                id="returnToMarks"
+                class="button-light"
+            >
+                ← Return to Edit Marks
+            </button>
+
+            <button
+                type="button"
+                id="finaliseButton"
+                class="button-primary"
+            >
+                Finalise Results
+            </button>
+
+            <button
+                type="button"
+                id="lockButton"
+                class="button-danger"
+                disabled
+            >
+                Lock Results
+            </button>
+
+        </div>
+
+
+        <div id="reviewMessage" class="message"></div>
+
+    </section>
+
+
+    <!-- LOCK INFORMATION -->
+
+    <section id="lockInformation" class="lock-information" hidden>
+
+        <span>🔒</span>
+
+        <div>
+            <strong>Results Locked</strong>
+            <p>
+                Ordinary editing is disabled. Corrections require
+                an authorised correction process and an audit record.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- AUDIT LOG -->
+
+    <section class="panel audit-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Result Audit History</h2>
+                <p>Recorded processing, approval and correction events.</p>
+            </div>
+        </div>
+
+        <div id="auditLog" class="audit-list">
+            No audit records yet.
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<footer>
+    © 2026 BetterResults. A BetterSchool Solution.
+</footer>
+
+
+<script src="process-result.js"></script>
+
+</body>
+</html>

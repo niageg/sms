@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings & Data Protection | BetterResults</title>
+    <link rel="stylesheet" href="setting.css">
+</head>
+<body><div class="settings-container"><header class="page-header">
+    <div>
+        <span class="eyebrow">BETTERRESULTS</span>
+        <h1>Settings & Data Protection</h1>
+        <p>Manage your school, academic settings and result security.</p>
+    </div><div class="save-indicator" id="savingIndicator">
+    <span></span>
+    <strong id="savingStatus">Settings ready</strong>
+</div>
+
+</header><section class="backup-status-card">
+    <div>
+        <h3>Saving & Backup Status</h3>
+        <p>Last saved: <strong id="lastSavedTime">Not saved yet</strong></p>
+        <p>Backup status: <strong id="backupStatus">No backup created</strong></p>
+    </div><div class="backup-actions">
+    <button type="button" class="btn btn-primary" id="createBackupBtn">Create Backup</button>
+    <button type="button" class="btn btn-outline" id="restoreBackupBtn">Restore Backup</button>
+    <button type="button" class="btn btn-outline" id="exportDataBtn">Export Data</button>
+    <input type="file" id="importBackupFile" accept=".json" hidden>
+</div>
+
+</section><!-- SETTINGS MENU --><section class="settings-menu-card" id="settingsMenu">
+    <h3>Settings Menu</h3><div class="settings-menu-links">
+    <button class="settings-nav active" data-target="schoolSettings">School Information</button>
+    <button class="settings-nav" data-target="academicSettings">Academic Sessions</button>
+    <button class="settings-nav" data-target="assessmentSettings">Assessment Structure</button>
+    <button class="settings-nav" data-target="gradingSettings">Grading System</button>
+    <button class="settings-nav" data-target="reportSettings">Report Card</button>
+    <button class="settings-nav" data-target="teacherSettings">Teacher Profile</button>
+    <button class="settings-nav" data-target="protectionSettings">Data Protection</button>
+</div>
+
+</section><main class="settings-content"><!-- SCHOOL INFORMATION --><section class="settings-panel" id="schoolSettings"><div class="section-heading">
+    <h2>School Information</h2>
+    <p>Manage the information displayed on school reports.</p>
+</div>
+
+<form id="schoolInformationForm" class="settings-form">
+
+    <label>School Name
+        <input type="text" id="schoolName" required>
+    </label>
+
+    <label>School Address
+        <textarea id="schoolAddress"></textarea>
+    </label>
+
+    <div class="form-grid">
+        <label>Email Address
+            <input type="email" id="schoolEmail">
+        </label>
+
+        <label>Phone Number
+            <input type="tel" id="schoolPhone">
+        </label>
+    </div>
+
+    <label>Website
+        <input type="url" id="schoolWebsite">
+    </label>
+
+    <label>School Logo
+        <input type="file" id="schoolLogo" accept="image/*">
+    </label>
+
+    <div class="logo-preview">
+        <img id="schoolLogoPreview" alt="School logo preview">
+        <span id="logoPlaceholder">Logo preview</span>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save School Information</button>
+</form>
+
+</section><!-- ACADEMIC SESSIONS --><section class="settings-panel" id="academicSettings"><div class="section-heading">
+    <h2>Academic Sessions</h2>
+    <p>Create and manage your school's academic sessions and terms.</p>
+</div>
+
+<form id="academicSessionForm" class="settings-form">
+
+    <label>Academic Session
+        <input type="text" id="newSession" placeholder="e.g. 2026/2027" required>
+    </label>
+
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="academicPeriods" value="First Term"> First Term</label>
+        <label><input type="checkbox" name="academicPeriods" value="Second Term"> Second Term</label>
+        <label><input type="checkbox" name="academicPeriods" value="Third Term"> Third Term</label>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Add Academic Session</button>
+</form>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Session</th>
+                <th>Periods</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="academicSessionsBody"></tbody>
+    </table>
+</div>
+
+</section><!-- ASSESSMENT STRUCTURE --><section class="settings-panel" id="assessmentSettings"><div class="section-heading">
+    <h2>Assessment Structure</h2>
+    <p>Configure how students' marks are calculated.</p>
+</div>
+
+<form id="assessmentForm" class="settings-form">
+
+    <label>Assessment Type
+        <select id="assessmentType">
+            <option value="CA1_CA2_EXAM">CA 1 + CA 2 + Examination</option>
+            <option value="CA1_EXAM">CA + Examination</option>
+        </select>
+    </label>
+
+    <div class="form-grid">
+
+        <label>Maximum Total
+            <input type="number" id="maximumTotal" value="100" min="1">
+        </label>
+
+        <label>CA 1 Maximum
+            <input type="number" id="ca1Maximum" value="20" min="0">
+        </label>
+
+        <label>CA 2 Maximum
+            <input type="number" id="ca2Maximum" value="10" min="0">
+        </label>
+
+        <label>Examination Maximum
+            <input type="number" id="examMaximum" value="70" min="0">
+        </label>
+
+    </div>
+
+    <div class="total-display">
+        Assessment Total: <strong id="assessmentTotalDisplay">100</strong>
+    </div>
+
+    <p id="assessmentValidation" class="validation-message"></p>
+
+    <button class="btn btn-primary" type="submit">Save Assessment Structure</button>
+
+</form>
+
+</section><!-- GRADING SYSTEM --><section class="settings-panel" id="gradingSettings"><div class="section-heading">
+    <h2>Grading System</h2>
+    <p>Configure score ranges, grades and performance remarks.</p>
+</div>
+
+<label class="standalone-label">Grading Preset
+    <select id="gradingPreset">
+        <option value="default">Standard School Grading</option>
+        <option value="four-point">Four Grade Categories</option>
+    </select>
+</label>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Grade</th>
+                <th>Minimum</th>
+                <th>Maximum</th>
+                <th>Remark</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="gradingTableBody"></tbody>
+    </table>
+</div>
+
+<div class="button-row">
+    <button class="btn btn-outline" type="button" id="addGradeBtn">Add Grade</button>
+    <button class="btn btn-primary" type="button" id="saveGradingBtn">Save Grading System</button>
+</div>
+
+</section><!-- REPORT CARD --><section class="settings-panel" id="reportSettings"><div class="section-heading">
+    <h2>Report Card Configuration</h2>
+    <p>Choose what appears on student report cards.</p>
+</div>
+
+<form id="reportConfigurationForm" class="settings-form">
+
+    <div class="checkbox-list">
+        <label><input type="checkbox" id="showSchoolLogo" checked> Show School Logo</label>
+        <label><input type="checkbox" id="showSchoolAddress" checked> Show School Address</label>
+        <label><input type="checkbox" id="showAdmissionNumber" checked> Show Admission Number</label>
+        <label><input type="checkbox" id="showStudentPosition" checked> Show Student Position</label>
+        <label><input type="checkbox" id="showClassAverage" checked> Show Class Average</label>
+        <label><input type="checkbox" id="showTeacherComment" checked> Show Teacher's Comment</label>
+        <label><input type="checkbox" id="showHeadComment" checked> Show Head Teacher's Comment</label>
+        <label><input type="checkbox" id="showSignatures" checked> Show Signatures</label>
+        <label><input type="checkbox" id="showNextResumption" checked> Show Next Resumption Date</label>
+    </div>
+
+    <label>Report Orientation
+        <select id="reportOrientation">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+        </select>
+    </label>
+
+    <button class="btn btn-primary" type="submit">Save Report Configuration</button>
+
+</form>
+
+</section><!-- TEACHER PROFILE --><section class="settings-panel" id="teacherSettings"><div class="section-heading">
+    <h2>Teacher Profile</h2>
+    <p>Manage the teacher's personal and professional information.</p>
+</div>
+
+<form id="teacherProfileForm" class="settings-form">
+
+    <label>Full Name
+        <input type="text" id="teacherName">
+    </label>
+
+    <label>Email Address
+        <input type="email" id="teacherEmail">
+    </label>
+
+    <label>Phone Number
+        <input type="tel" id="teacherPhone">
+    </label>
+
+    <label>Position / Role
+        <input type="text" id="teacherRole" placeholder="e.g. Class Teacher">
+    </label>
+
+    <label>Signature Image (optional)
+        <input type="file" id="teacherSignature" accept="image/*">
+    </label>
+
+    <button class="btn btn-primary" type="submit">Save Teacher Profile</button>
+
+</form>
+
+</section><!-- DATA PROTECTION --><section class="settings-panel" id="protectionSettings"><div class="section-heading">
+    <h2>Data Protection</h2>
+    <p>Monitor result completion, recovery and result locking.</p>
+</div>
+
+<div class="summary-grid">
+    <div class="summary-card"><span>Marks Entered</span><strong id="marksEntered">0</strong></div>
+    <div class="summary-card"><span>Missing Marks</span><strong id="missingMarks">0</strong></div>
+    <div class="summary-card"><span>Completed Subjects</span><strong id="completedSubjects">0</strong></div>
+    <div class="summary-card"><span>Pending Subjects</span><strong id="pendingSubjects">0</strong></div>
+</div>
+
+<div class="completion-card">
+    <div class="completion-heading">
+        <span>Result Completion</span>
+        <strong id="completionPercentage">0%</strong>
+    </div>
+    <div class="progress-track">
+        <div id="completionProgressFill"></div>
+    </div>
+</div>
+
+<h3>Missing Marks Details</h3>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Admission No.</th>
+                <th>Subject</th>
+                <th>Assessment</th>
+            </tr>
+        </thead>
+        <tbody id="missingMarksBody"></tbody>
+    </table>
+</div>
+
+<div class="protection-card">
+    <h3>Recovery Information</h3>
+    <p id="recoveryInformation">No recovery information available.</p>
+    <button class="btn btn-outline" id="recoverWorkBtn" type="button">Recover Saved Work</button>
+</div>
+
+<div class="protection-card">
+    <h3>Result Locking</h3>
+    <p id="resultLockStatus">Results are unlocked.</p>
+    <span id="resultLockBadge" class="status-badge unlocked">UNLOCKED</span>
+
+    <div class="button-row">
+        <button class="btn btn-primary" id="lockResultsBtn" type="button">Lock Results</button>
+        <button class="btn btn-outline" id="unlockResultsBtn" type="button">Unlock for Correction</button>
+    </div>
+</div>
+
+<div class="protection-card">
+    <h3>Correction History</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>Performed By</th>
+                    <th>Reason</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="correctionHistoryBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<button class="btn btn-outline" id="refreshDataProtection" type="button">Refresh Data Protection</button>
+
+</section></main></div><div id="settingsNotification" class="settings-notification"></div><script src="setting.js"></script></body>
+</html>

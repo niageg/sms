@@ -1,0 +1,396 @@
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f2f5;
+    color: #1c1e21;
+}
+
+
+/* MAIN LAYOUT */
+
+.container {
+    min-height: 88vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    padding: 40px 20px;
+}
+
+
+/* BRAND SECTION */
+
+.intro {
+    max-width: 480px;
+    width: 100%;
+}
+
+
+/* LOGO AND BRAND */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    width: 100%;
+}
+
+
+/* LOGO - REDUCED SIZE */
+
+.brand img {
+    display: block;
+    width: 150px;
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+
+/* BRAND NAME */
+
+.brand h1 {
+    display: block;
+    font-size: 48px;
+    color: #0866ff;
+    font-weight: 750;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* BRAND DESCRIPTION */
+
+.brand p {
+    display: block;
+    font-size: 23px;
+    line-height: 1.4;
+    color: #1c1e21;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* LOGIN SECTION */
+
+.login-section {
+    width: 396px;
+    flex-shrink: 0;
+}
+
+
+/* LOGIN CARD */
+
+.login-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 9px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* INPUT FIELDS */
+
+.login-card input {
+    width: 100%;
+    padding: 17px 16px;
+    border: 1px solid #dddfe2;
+    border-radius: 6px;
+    font-size: 17px;
+    color: #1c1e21;
+    background: #ffffff;
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-card input::placeholder {
+    color: #90949c;
+}
+
+.login-card input:focus {
+    border-color: #0866ff;
+    box-shadow: 0 0 0 2px #e7f3ff;
+}
+
+
+/* PASSWORD CONTAINER */
+
+.password-box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-box input {
+    width: 100%;
+    padding-right: 70px;
+}
+
+
+/* SHOW / HIDE PASSWORD BUTTON */
+
+#togglePassword {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #0866ff;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#togglePassword:hover {
+    color: #075ce5;
+}
+
+
+/* MESSAGE AREA */
+
+#message {
+    display: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ERROR MESSAGE */
+
+#message.error {
+    display: block;
+    background: #ffebe9;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+
+/* SUCCESS MESSAGE */
+
+#message.success {
+    display: block;
+    background: #e6f4ea;
+    color: #188038;
+    border: 1px solid #b7dfc1;
+}
+
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    background: #0866ff;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background: #075ce5;
+}
+
+
+/* FORGOT PASSWORD */
+
+.forgot {
+    text-align: center;
+    color: #0866ff;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 3px 0 5px;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+
+/* DIVIDER */
+
+hr {
+    border: none;
+    border-top: 1px solid #dadde1;
+}
+
+
+/* CREATE ACCOUNT */
+
+.create-btn {
+    background: #36a420;
+    color: white;
+    border: none;
+    padding: 15px 18px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: center;
+    transition: 0.2s;
+}
+
+.create-btn:hover {
+    background: #2e921b;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #ffffff;
+    padding: 25px 10%;
+    text-align: left;
+    color: #737373;
+    font-size: 12px;
+    line-height: 2.5;
+}
+
+footer hr {
+    margin-bottom: 12px;
+}
+
+footer small {
+    display: block;
+    margin-top: 10px;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .container {
+        gap: 40px;
+    }
+
+    .intro {
+        max-width: 380px;
+    }
+
+    .brand img {
+        width: 130px;
+    }
+
+    .brand h1 {
+        font-size: 42px;
+    }
+
+    .brand p {
+        font-size: 20px;
+    }
+
+    .login-section {
+        width: 350px;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .container {
+        min-height: auto;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 30px;
+        padding: 35px 15px 45px;
+    }
+
+    .intro {
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .brand {
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .brand img {
+        width: 140px;
+        max-width: 90%;
+        height: auto;
+    }
+
+    .brand h1 {
+        font-size: 38px;
+    }
+
+    .brand p {
+        font-size: 17px;
+    }
+
+    .login-section {
+        width: 100%;
+        max-width: 396px;
+    }
+
+    .login-card {
+        padding: 18px;
+    }
+
+    .login-card input {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    footer {
+        padding: 20px;
+        text-align: center;
+    }
+
+}
+
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 360px) {
+
+    .brand img {
+        width: 115px;
+    }
+
+    .brand h1 {
+        font-size: 32px;
+    }
+
+    .brand p {
+        font-size: 15px;
+    }
+
+    .login-card {
+        padding: 14px;
+    }
+
+    .login-btn {
+        font-size: 18px;
+    }
+
+}

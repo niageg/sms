@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Setup | BetterResults</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/setup.css">
+
+</head>
+
+<body>
+
+<div class="setup-container">
+
+    <!-- BRAND HEADER -->
+
+    <header class="setup-header">
+
+        <a href="#" class="brand">
+
+            <div class="brand-logo">B</div>
+
+            <div>
+                <h2>BetterResults</h2>
+                <span>by BetterSchool</span>
+            </div>
+
+        </a>
+
+        <div class="header-right">
+
+            <span class="secure-label">● Secure Setup</span>
+
+            <div class="teacher-avatar">NI</div>
+
+        </div>
+
+    </header>
+
+
+    <!-- WELCOME SECTION -->
+
+    <section class="welcome-section">
+
+        <div class="welcome-badge">
+            YOUR WORKSPACE STARTS HERE
+        </div>
+
+        <h1>Welcome to BetterResults!</h1>
+
+        <h2>Let's prepare your result-processing workspace.</h2>
+
+        <p>
+            Complete these simple steps to get started.
+            You can always update your school information later.
+        </p>
+
+    </section>
+
+
+    <!-- SETUP CARD -->
+
+    <main class="setup-card" id="wizardCard">
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-section">
+
+            <div class="progress-top">
+
+                <div>
+                    <strong id="stepCounter">STEP 1 OF 4</strong>
+                    <span id="stepPercentage">25% completed</span>
+                </div>
+
+                <span class="save-status" id="saveStatus">
+                    Your progress is saved as you go
+                </span>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div class="progress-fill" id="progressFill"></div>
+
+            </div>
+
+
+            <div class="step-indicators">
+
+                <div class="step-indicator active" data-step="1">
+                    <span>1</span>
+                    <small>School Info</small>
+                </div>
+
+                <div class="step-indicator" data-step="2">
+                    <span>2</span>
+                    <small>Assessment</small>
+                </div>
+
+                <div class="step-indicator" data-step="3">
+                    <span>3</span>
+                    <small>Grading</small>
+                </div>
+
+                <div class="step-indicator" data-step="4">
+                    <span>4</span>
+                    <small>Report Card</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form id="setupForm" novalidate>
+
+
+            <!-- ==================================
+                 STEP 1
+            =================================== -->
+
+            <section class="wizard-step active" data-page="1">
+
+                <div class="step-heading">
+
+                    <div class="step-number">01</div>
+
+                    <div>
+
+                        <h2>School Information</h2>
+
+                        <p>
+                            Tell us about your school.
+                            This information will appear on your result reports.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGO UPLOAD -->
+
+                <div class="form-group">
+
+                    <label>School Logo</label>
+
+                    <div class="upload-area">
+
+                        <div class="image-preview" id="schoolLogoPreview">
+                            <span>LOGO</span>
+                        </div>
+
+                        <div class="upload-content">
+
+                            <label for="schoolLogo" class="upload-button">
+                                Upload School Logo
+                            </label>
+
+                            <input
+                                type="file"
+                                id="schoolLogo"
+                                accept="image/png,image/jpeg,image/webp"
+                                hidden
+                            >
+
+                            <small>
+                                PNG, JPG or WEBP. Maximum 2MB.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="schoolName">
+                            School Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="schoolName"
+                            placeholder="e.g. Bright Future Academy"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="schoolAddress">
+                            School Address <span>*</span>
+                        </label>
+
+                        <textarea
+                            id="schoolAddress"
+                            rows="3"
+                            placeholder="Enter your school's full address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="schoolPhone">
+                            Phone Number <span>*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="schoolPhone"
+                            placeholder="08012345678"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="schoolEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="schoolEmail"
+                            placeholder="school@example.com"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="schoolWebsite">
+                            School Website
+                        </label>
+
+                        <input
+                            type="url"
+                            id="schoolWebsite"
+                            placeholder="https://www.yourschool.com"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 STEP 2
+            =================================== -->
+
+            <section class="wizard-step" data-page="2">
+
+                <div class="step-heading">
+
+                    <div class="step-number">02</div>
+
+                    <div>
+
+                        <h2>Assessment Structure</h2>
+
+                        <p>
+                            How does your school calculate students' marks?
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="assessment-options">
+
+
+                    <!-- OPTION A -->
+
+                    <label class="assessment-option selected">
+
+                        <input
+                            type="radio"
+                            name="assessmentType"
+                            value="oneCA"
+                            checked
+                        >
+
+                        <div class="option-content">
+
+                            <div class="option-header">
+
+                                <strong>OPTION A</strong>
+
+                                <span class="recommended-label">
+                                    Simple
+                                </span>
+
+                            </div>
+
+                            <h3>One CA + Examination</h3>
+
+                            <p>
+                                First Continuous Assessment and Final Examination.
+                            </p>
+
+                            <div class="option-example">
+                                CA: 30 + Examination: 70 = 100
+                            </div>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- OPTION B -->
+
+                    <label class="assessment-option">
+
+                        <input
+                            type="radio"
+                            name="assessmentType"
+                            value="twoCA"
+                        >
+
+                        <div class="option-content">
+
+                            <div class="option-header">
+
+                                <strong>OPTION B</strong>
+
+                            </div>
+
+                            <h3>Two CA + Examination</h3>
+
+                            <p>
+                                First CA, Second CA and Final Examination.
+                            </p>
+
+                            <div class="option-example">
+                                10 + 20 + 70 = 100
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <h3 class="subheading">Customise Maximum Marks</h3>
+
+                <p class="helper-text">
+                    Enter the maximum score for each assessment.
+                    The system will calculate the total automatically.
+                </p>
+
+
+                <div class="marks-fields" id="marksFields">
+
+                    <div class="form-group">
+
+                        <label>First CA Maximum</label>
+
+                        <input
+                            type="number"
+                            id="ca1"
+                            min="1"
+                            max="100"
+                            value="30"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group second-ca-field hidden">
+
+                        <label>Second CA Maximum</label>
+
+                        <input
+                            type="number"
+                            id="ca2"
+                            min="1"
+                            max="100"
+                            value="20"
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Examination Maximum</label>
+
+                        <input
+                            type="number"
+                            id="exam"
+                            min="1"
+                            max="100"
+                            value="70"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="total-box">
+
+                    <div>
+                        <span>Combined Maximum Score</span>
+                        <small id="assessmentMessage">
+                            Your assessment total should equal 100.
+                        </small>
+                    </div>
+
+                    <strong id="totalMarks">100 / 100</strong>
+
+                </div>
+
+                <div class="validation-message" id="assessmentError"></div>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 STEP 3
+            =================================== -->
+
+            <section class="wizard-step" data-page="3">
+
+                <div class="step-heading">
+
+                    <div class="step-number">03</div>
+
+                    <div>
+
+                        <h2>Grading System</h2>
+
+                        <p>
+                            Choose how your school grades students'
+                            academic performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="grading-options">
+
+                    <label class="grading-option selected">
+
+                        <input
+                            type="radio"
+                            name="gradingType"
+                            value="recommended"
+                            checked
+                        >
+
+                        <div>
+                            <strong>Recommended Grading Template</strong>
+                            <p>Use the BetterResults standard grading system.</p>
+                        </div>
+
+                    </label>
+
+
+                    <label class="grading-option">
+
+                        <input
+                            type="radio"
+                            name="gradingType"
+                            value="custom"
+                        >
+
+                        <div>
+                            <strong>Custom Grading System</strong>
+                            <p>Configure grades according to your school policy.</p>
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <div class="grading-editor">
+
+                    <div class="grading-heading">
+
+                        <div>
+                            <h3>Grade Configuration</h3>
+                            <p>Edit grades, score ranges and remarks.</p>
+                        </div>
+
+                        <button type="button"
+                                class="add-grade-button"
+                                id="addGradeBtn">
+                            + Add Grade
+                        </button>
+
+                    </div>
+
+
+                    <div class="grade-table-wrapper">
+
+                        <table class="grade-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Minimum</th>
+                                    <th>Maximum</th>
+                                    <th>Remark</th>
+                                    <th></th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="gradeTableBody">
+
+                                <!-- JavaScript generates grade rows -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="validation-message" id="gradingError"></div>
+
+                    <div class="grading-note">
+                        All scores from 0 to 100 must belong to
+                        exactly one grade. Overlapping or missing
+                        score ranges are not allowed.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 STEP 4
+            =================================== -->
+
+            <section class="wizard-step" data-page="4">
+
+                <div class="step-heading">
+
+                    <div class="step-number">04</div>
+
+                    <div>
+
+                        <h2>Report Card Configuration</h2>
+
+                        <p>
+                            Set up the information that will appear
+                            on your students' report cards.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group full-width">
+
+                        <label for="principalName">
+                            Headmaster / Principal Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="principalName"
+                            placeholder="Enter headmaster's full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="classMasterName">
+                            Class Master's Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="classMasterName"
+                            value="Nasiru Ibrahim"
+                            readonly
+                        >
+
+                        <small>
+                            Automatically obtained from your registered account.
+                        </small>
+
+                    </div>
+
+
+                    <!-- CLASS MASTER SIGNATURE -->
+
+                    <div class="form-group">
+
+                        <label>Class Master's Signature</label>
+
+                        <div class="signature-upload">
+
+                            <div class="signature-preview"
+                                 id="teacherSignaturePreview">
+                                No signature uploaded
+                            </div>
+
+                            <label for="teacherSignature"
+                                   class="upload-button small-button">
+                                Upload Signature
+                            </label>
+
+                            <input
+                                type="file"
+                                id="teacherSignature"
+                                accept="image/png,image/jpeg,image/webp"
+                                hidden
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRINCIPAL SIGNATURE -->
+
+                    <div class="form-group">
+
+                        <label>Headmaster's Signature</label>
+
+                        <div class="signature-upload">
+
+                            <div class="signature-preview"
+                                 id="principalSignaturePreview">
+                                No signature uploaded
+                            </div>
+
+                            <label for="principalSignature"
+                                   class="upload-button small-button">
+                                Upload Signature
+                            </label>
+
+                            <input
+                                type="file"
+                                id="principalSignature"
+                                accept="image/png,image/jpeg,image/webp"
+                                hidden
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STAMP -->
+
+                    <div class="form-group full-width">
+
+                        <label>School Stamp (Optional)</label>
+
+                        <div class="upload-area">
+
+                            <div class="image-preview stamp-preview"
+                                 id="schoolStampPreview">
+                                STAMP
+                            </div>
+
+                            <div class="upload-content">
+
+                                <label for="schoolStamp"
+                                       class="upload-button">
+                                    Upload School Stamp
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="schoolStamp"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    hidden
+                                >
+
+                                <small>
+                                    Upload a clear image of your school's stamp.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="resumptionDate">
+                            Next Term Resumption Date <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="resumptionDate"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="final-note">
+
+                    <strong>Almost there!</strong>
+
+                    <p>
+                        Review your information and save your school
+                        configuration to complete the setup.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- FORM NAVIGATION -->
+
+            <div class="wizard-footer">
+
+                <button type="button"
+                        id="previousBtn"
+                        class="previous-button"
+                        disabled>
+                    ← Previous
+                </button>
+
+
+                <button type="button"
+                        id="nextBtn"
+                        class="next-button">
+                    Continue →
+                </button>
+
+
+                <button type="submit"
+                        id="saveBtn"
+                        class="save-button hidden">
+                    Save Configuration ✓
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </main>
+
+
+    <!-- COMPLETION SCREEN -->
+
+    <section class="completion-screen hidden" id="completionScreen">
+
+        <div class="completion-icon">✓</div>
+
+        <h1>You're All Set!</h1>
+
+        <p>
+            Your BetterResults workspace has been successfully configured.
+        </p>
+
+        <div class="completion-details">
+
+            <div>
+                <span>School</span>
+                <strong id="completedSchoolName">Your School</strong>
+            </div>
+
+            <div>
+                <span>Assessment</span>
+                <strong id="completedAssessment">One CA + Examination</strong>
+            </div>
+
+            <div>
+                <span>Grading</span>
+                <strong id="completedGrading">Recommended Template</strong>
+            </div>
+
+        </div>
+
+        <button id="editConfigurationBtn"
+                class="previous-button">
+            Edit Configuration
+        </button>
+
+        <button id="dashboardBtn"
+                class="next-button">
+            Go to Teacher Dashboard →
+        </button>
+
+    </section>
+
+
+    <footer class="setup-footer">
+
+        <p>
+            © 2026 BetterResults. A Sub-service of BetterSchool.
+        </p>
+
+        <span>
+            Simple Result Processing. Better School Performance.
+        </span>
+
+    </footer>
+
+</div>
+
+
+<script src="js/setup.js"></script>
+
+</body>
+
+</html>

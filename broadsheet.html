@@ -1,0 +1,658 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#102b50">
+
+    <title>BetterResults | Academic Records</title>
+
+    <link rel="stylesheet" href="broadsheet.css">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+
+        <div class="brand">
+
+            <div class="brand-icon">B</div>
+
+            <div class="brand-details">
+
+                <h1>BetterResults</h1>
+
+                <p>Academic Records Management</p>
+
+            </div>
+
+        </div>
+
+        <div class="header-status">
+
+            <span class="status-dot"></span>
+
+            Academic Workspace
+
+        </div>
+
+    </header>
+
+
+    <main class="main-content">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-heading">
+
+            <div>
+
+                <span class="eyebrow">ACADEMIC MANAGEMENT</span>
+
+                <h2>Broadsheet & Master Sheet</h2>
+
+                <p>
+                    Generate, preview and print student academic
+                    records and complete class performance sheets.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACADEMIC WORKSPACE -->
+        <section class="workspace-card">
+
+            <div class="workspace-heading">
+
+                <div>
+
+                    <h3>Current Academic Workspace</h3>
+
+                    <p>Your active academic information.</p>
+
+                </div>
+
+                <span class="workspace-badge">
+
+                    Active
+
+                </span>
+
+            </div>
+
+
+            <div class="workspace-grid">
+
+                <div class="workspace-item">
+
+                    <span>Academic Session</span>
+
+                    <strong id="academicSession">—</strong>
+
+                </div>
+
+
+                <div class="workspace-item">
+
+                    <span>Term / Semester</span>
+
+                    <strong id="academicTerm">—</strong>
+
+                </div>
+
+
+                <div class="workspace-item">
+
+                    <span>Class</span>
+
+                    <strong id="academicClass">—</strong>
+
+                </div>
+
+
+                <div class="workspace-item">
+
+                    <span>Registered Students</span>
+
+                    <strong id="masterStudentCount">0</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENT GENERATION -->
+        <div class="section-title">
+
+            <div>
+
+                <h3>Generate Academic Documents</h3>
+
+                <p>Select the document you want to generate.</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="document-grid">
+
+
+            <!-- INDIVIDUAL BROADSHEET -->
+            <section class="module-card">
+
+                <div class="module-heading">
+
+                    <div class="module-icon">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3>Student Broadsheet</h3>
+
+                        <p>
+                            Generate an individual student's
+                            complete academic performance record.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentSelect">
+
+                        Select Student
+
+                    </label>
+
+                    <select id="studentSelect">
+
+                        <option value="">
+
+                            Loading students...
+
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Choose a student to generate their broadsheet.
+                    </small>
+
+                </div>
+
+
+                <!-- SELECTED STUDENT -->
+                <div class="student-information" id="selectedStudentInfo">
+
+                    <div class="information-heading">
+
+                        Student Information
+
+                    </div>
+
+                    <div class="information-grid">
+
+                        <div>
+
+                            <span>Student Name</span>
+
+                            <strong id="selectedStudentName">—</strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Admission Number</span>
+
+                            <strong id="selectedAdmissionNumber">—</strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>Result Status</span>
+
+                            <strong id="selectedResultStatus">
+
+                                Not selected
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="module-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="previewStudent">
+
+                        Preview Broadsheet
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="downloadStudent">
+
+                        Download / Print PDF
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="studentValidation"
+                    class="validation-message"
+                    aria-live="polite">
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CLASS MASTER SHEET -->
+            <section class="module-card">
+
+                <div class="module-heading">
+
+                    <div class="module-icon module-icon-secondary">
+
+                        02
+
+                    </div>
+
+                    <div>
+
+                        <h3>Class Master Sheet</h3>
+
+                        <p>
+                            Generate a complete class academic
+                            performance sheet showing all students.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="master-information">
+
+                    <div>
+
+                        <span>Registered Students</span>
+
+                        <strong id="masterStudentCountDisplay">0</strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Available Subjects</span>
+
+                        <strong id="masterSubjectCount">0</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="master-description">
+
+                    <div class="master-description-icon">
+
+                        ✓
+
+                    </div>
+
+                    <p>
+
+                        Includes student names, admission numbers,
+                        subject scores, aggregate, average and class position.
+
+                    </p>
+
+                </div>
+
+
+                <div class="module-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="previewMaster">
+
+                        Preview Master Sheet
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="downloadMaster">
+
+                        Download / Print PDF
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="masterValidation"
+                    class="validation-message"
+                    aria-live="polite">
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+        <!-- DOCUMENT PREVIEW -->
+        <section
+            id="documentPreview"
+            class="preview-section"
+            hidden>
+
+
+            <div class="preview-toolbar">
+
+                <div>
+
+                    <span class="eyebrow">DOCUMENT PREVIEW</span>
+
+                    <h3 id="previewTitle">
+
+                        Document Preview
+
+                    </h3>
+
+                    <p>
+                        Review your academic document before printing.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-preview"
+                    id="closePreview"
+                    aria-label="Close preview">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+
+            <!-- PRINT AREA -->
+            <div id="printArea" class="print-area">
+
+
+                <!-- SCHOOL HEADER -->
+                <div class="print-school-header">
+
+                    <img
+                        id="printSchoolLogo"
+                        src=""
+                        alt="School Logo"
+                        hidden>
+
+
+                    <div class="school-details">
+
+                        <h1 id="printSchoolName">
+
+                            School Name
+
+                        </h1>
+
+                        <p id="printSchoolAddress"></p>
+
+                        <p id="printSchoolContact"></p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DOCUMENT TITLE -->
+                <div class="document-heading">
+
+                    <h2 id="printDocumentName">
+
+                        STUDENT BROADSHEET
+
+                    </h2>
+
+                    <p id="printAcademicInformation"></p>
+
+                </div>
+
+
+
+                <!-- STUDENT INFORMATION -->
+                <div
+                    id="printStudentInformation"
+                    class="print-student-information">
+
+                    <div>
+
+                        <strong>Student Name:</strong>
+
+                        <span id="printStudentName">—</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>Admission Number:</strong>
+
+                        <span id="printAdmissionNumber">—</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>Class:</strong>
+
+                        <span id="printStudentClass">—</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACADEMIC TABLE -->
+                <div class="print-table-wrapper">
+
+                    <table
+                        id="academicPrintTable"
+                        class="print-academic-table">
+
+                        <thead id="printTableHead"></thead>
+
+                        <tbody id="printTableBody"></tbody>
+
+                        <tfoot id="printTableFoot"></tfoot>
+
+                    </table>
+
+                </div>
+
+
+
+                <!-- ACADEMIC SUMMARY -->
+                <div
+                    id="printSummary"
+                    class="print-summary">
+
+                </div>
+
+
+
+                <!-- COMMENTS -->
+                <div
+                    id="printComments"
+                    class="print-comments">
+
+                    <div>
+
+                        <strong>
+                            Class Teacher's Comment:
+                        </strong>
+
+                        <span id="printTeacherComment"></span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Head Teacher's Comment:
+                        </strong>
+
+                        <span id="printHeadComment"></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SIGNATURES -->
+                <div class="signature-section">
+
+                    <div>
+
+                        <span></span>
+
+                        <p>Class Teacher's Signature</p>
+
+                    </div>
+
+
+                    <div>
+
+                        <span></span>
+
+                        <p>Head Teacher's Signature</p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FOOTER -->
+                <div class="print-footer">
+
+                    <p>
+                        Generated by BetterResults | BetterSchool
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PREVIEW ACTIONS -->
+            <div class="preview-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-outline"
+                    id="closePreviewBottom">
+
+                    Close Preview
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="printDocument">
+
+                    Print / Save as PDF
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+
+        <div>
+
+            <strong>BetterResults</strong>
+
+            <span>by BetterSchool</span>
+
+        </div>
+
+        <p>
+            Simple Result Processing. Better School Performance.
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+<script src="broadsheet.js"></script>
+
+</body>
+
+</html>

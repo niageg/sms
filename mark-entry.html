@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marks Entry | BetterResults</title>
+
+    <link rel="stylesheet" href="mark-entry.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a href="teacher-dashboard.html" class="brand">
+        <div class="brand-icon">B</div>
+
+        <div>
+            <strong>BetterResults</strong>
+            <small>Simple Result Processing</small>
+        </div>
+    </a>
+
+    <a href="teacher-dashboard.html" class="back-link">
+        ← Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <span class="eyebrow">RESULT MANAGEMENT</span>
+
+        <h1>Enter Student Marks</h1>
+
+        <p>
+            Choose how you would like to enter your students' marks.
+        </p>
+
+    </section>
+
+
+    <!-- ACADEMIC INFORMATION -->
+
+    <section class="academic-summary">
+
+        <div>
+            <small>Academic Session</small>
+            <strong id="session">Not set</strong>
+        </div>
+
+        <div>
+            <small>Term</small>
+            <strong id="term">Not set</strong>
+        </div>
+
+        <div>
+            <small>Class</small>
+            <strong id="className">Not set</strong>
+        </div>
+
+    </section>
+
+
+    <!-- ENTRY METHOD -->
+
+    <section id="methodScreen">
+
+        <h2>How would you like to enter marks?</h2>
+
+        <p class="section-description">
+            Select your preferred method.
+        </p>
+
+        <div class="method-grid">
+
+            <button
+                type="button"
+                class="method-card"
+                id="individualMethod"
+            >
+
+                <span class="method-icon">👤</span>
+
+                <strong>Individual Entry</strong>
+
+                <p>
+                    Enter marks for one student at a time.
+                </p>
+
+                <span class="method-action">
+                    Enter Individually →
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="method-card"
+                id="bookMethod"
+            >
+
+                <span class="method-icon">📖</span>
+
+                <strong>Marks Book Entry</strong>
+
+                <p>
+                    Enter marks for all students in one class.
+                </p>
+
+                <span class="method-action">
+                    Open Marks Book →
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- INDIVIDUAL ENTRY -->
+
+    <section id="individualScreen" hidden>
+
+        <button
+            type="button"
+            class="text-back"
+            id="backFromIndividual"
+        >
+            ← Choose another method
+        </button>
+
+
+        <div class="section-title">
+
+            <div>
+                <h2>Individual Student Entry</h2>
+
+                <p>
+                    Enter marks for one student at a time.
+                </p>
+            </div>
+
+            <span class="mode-badge">
+                Individual
+            </span>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <!-- STUDENT SEARCH -->
+
+            <div class="form-group">
+
+                <label for="studentSearch">
+                    Select Student
+                </label>
+
+                <input
+                    type="search"
+                    id="studentSearch"
+                    placeholder="Search student name or admission number..."
+                    autocomplete="off"
+                >
+
+                <div
+                    id="studentSuggestions"
+                    class="suggestions"
+                    hidden
+                ></div>
+
+
+                <div
+                    id="studentSelected"
+                    class="selected-box"
+                    hidden
+                >
+
+                    <div class="avatar" id="studentAvatar">
+                        S
+                    </div>
+
+                    <div>
+
+                        <strong id="studentName"></strong>
+
+                        <small id="studentAdmission"></small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBJECT -->
+
+            <div class="form-group">
+
+                <label for="individualSubject">
+                    Select Subject
+                </label>
+
+                <select id="individualSubject">
+
+                    <option value="">
+                        Choose a subject
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ASSESSMENT FIELDS -->
+
+            <div id="individualAssessment" hidden>
+
+                <div class="subheading">
+
+                    <h3>Assessment Marks</h3>
+
+                    <p>
+                        Enter the student's scores below.
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="individualFields"
+                    class="assessment-grid"
+                ></div>
+
+
+                <div
+                    id="individualMessage"
+                    class="message"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        class="button-secondary"
+                        id="saveIndividual"
+                    >
+                        Save
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="button-primary"
+                        id="saveNext"
+                    >
+                        Save &amp; Next Student →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BULK / EXCEL-LIKE ENTRY -->
+
+    <section id="bookScreen" hidden>
+
+        <button
+            type="button"
+            class="text-back"
+            id="backFromBook"
+        >
+            ← Choose another method
+        </button>
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Class Marks Book</h2>
+
+                <p>
+                    Enter marks for all students using one spreadsheet.
+                </p>
+
+            </div>
+
+            <span class="mode-badge">
+                Bulk Entry
+            </span>
+
+        </div>
+
+
+        <div class="form-card">
+
+
+            <!-- SUBJECT SELECTION -->
+
+            <div class="form-group">
+
+                <label for="bookSubject">
+                    Select Subject
+                </label>
+
+                <select id="bookSubject">
+
+                    <option value="">
+                        Choose a subject
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- MARKS BOOK WORKSPACE -->
+
+            <div id="bookWorkspace" hidden>
+
+
+                <!-- SUMMARY -->
+
+                <div class="book-summary">
+
+                    <div>
+                        <small>Total Students</small>
+                        <strong id="bookStudentCount">0</strong>
+                    </div>
+
+                    <div>
+                        <small>Completed</small>
+                        <strong id="bookCompleted">0</strong>
+                    </div>
+
+                    <div>
+                        <small>Remaining</small>
+                        <strong id="bookRemaining">0</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="progress-track">
+
+                    <div id="bookProgress"></div>
+
+                </div>
+
+
+                <!-- INSTRUCTIONS -->
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>Students Marks Spreadsheet</h3>
+
+                        <p>
+                            Enter each student's marks in the appropriate columns.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-instruction">
+
+                    <span>💡</span>
+
+                    <span>
+                        On mobile, swipe left or right to access all columns.
+                        Your entries are temporarily saved while you switch subjects.
+                    </span>
+
+                </div>
+
+
+                <!-- TABLE CONTAINER -->
+
+                <div
+                    id="marksBookContainer"
+                    class="marks-book-container"
+                ></div>
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="bookMessage"
+                    class="message"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- SAVE BUTTON -->
+
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        class="button-primary"
+                        id="saveAll"
+                    >
+                        Save All Marks
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HELP -->
+
+    <div class="help-box">
+
+        <span>💡</span>
+
+        <div>
+
+            <strong>Simple marks entry</strong>
+
+            <p>
+                Enter the marks obtained by your students.
+                BetterResults calculates totals, percentages,
+                grades and remarks automatically.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<footer>
+    © 2026 BetterResults. A BetterSchool Solution.
+</footer>
+
+
+<script src="mark-entry.js"></script>
+
+</body>
+</html>
